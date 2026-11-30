@@ -1,7 +1,12 @@
+import { Route, Routes } from 'react-router-dom';
+import HomePage from './pages/HomePage.jsx';
+
 export default function App() {
   return (
     <main className="page">
-      <h1>Catálogo de videojuegos</h1>
+      <Routes>
+        <Route path="*" element={<HomePage />} />
+      </Routes>
     </main>
   );
 }

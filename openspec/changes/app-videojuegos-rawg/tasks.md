@@ -9,7 +9,7 @@ Cada tarea se ejecuta y se prueba por separado. Se marca `[x]` solo cuando su ve
 - [x] 1.3 **Tarea de Seguridad 2:** implementar el núcleo del proxy en `server/` leyendo `RAWG_API_KEY` del entorno, con validación de parámetros y manejo de 401, 429, 404, 5xx y tiempo agotado. Verificar: pruebas de cada caso con RAWG simulado.
 - [x] 1.4 Recortar las respuestas y convertir `next`/`previous` en `hasNext`. Verificar: prueba que falla si la clave aparece en cualquier respuesta, incluidas las de error.
 - [ ] 1.5 Añadir los adaptadores `api/` y el middleware de desarrollo. Verificar con la clave real: `/api/games` devuelve juegos en local y la respuesta no contiene la clave.
-- [ ] 1.6 Implementar el cliente del navegador y la paginación básica. Verificar: pruebas de anterior/siguiente y de los mensajes de error con reintento.
+- [x] 1.6 Implementar el cliente del navegador y la paginación básica. Verificar: pruebas de anterior/siguiente y de los mensajes de error con reintento.
 
 ## 2. Tarjetas de videojuegos (rama `feature/game-cards`)
 
