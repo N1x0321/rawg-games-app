@@ -43,9 +43,11 @@ React + Vite en JavaScript, `react-router-dom` para rutas, CSS propio, Vitest y 
 api/            Adaptadores mínimos: games, games/[id], genres, platforms
 server/         Núcleo del proxy: validación, llamada a RAWG, recorte, errores
 src/api/        Cliente del navegador hacia /api
+src/pages/      Listado y ficha
 src/features/   game-cards, search-filters, game-detail
 src/components/ Piezas compartidas (paginación, estados)
-src/lib/        Saneado de URLs
+src/lib/        Saneado de URLs y utilidades
+scripts/        Auditoría de seguridad
 ```
 
 El núcleo recibe `{ método, ruta, parámetros }` y el entorno, y devuelve `{ estado, cabeceras, cuerpo }`. Así lo usan igual Vercel y un middleware del servidor de desarrollo de Vite, y se prueba sin red. Alternativa descartada: depender de `vercel dev` (obliga a iniciar sesión).
@@ -76,6 +78,7 @@ El núcleo recibe `{ método, ruta, parámetros }` y el entorno, y devuelve `{ e
 ## Risks / Trade-offs
 
 - [El proxy es público: terceros pueden gastar la cuota] → validación estricta, tope de página y caché. No hay límite por IP; si ocurre abuso, activar las reglas de cortafuegos de la plataforma o rotar la clave.
+- [Parámetros inventados crean entradas de caché distintas y consumen cuota] → se ignoran antes de llamar a RAWG, pero no evitan la petición; se asume en el plan gratuito.
 - [La caché sirve datos con unos minutos de retraso] → aceptable para un catálogo.
 - [RAWG cambia campos o límites] → el recorte tolera campos ausentes y los errores se muestran con reintento.
 - [El middleware local y Vercel se comportan distinto] → adaptadores mínimos y verificación en un despliegue de vista previa.
