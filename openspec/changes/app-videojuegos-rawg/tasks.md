@@ -4,7 +4,7 @@ Cada tarea se ejecuta y se prueba por separado. Se marca `[x]` solo cuando su ve
 
 ## 1. Base y API segura (rama `feature/api-security`)
 
-- [ ] 1.1 **Tarea de Seguridad 1:** configurar `.gitignore` y `.env.example` antes del primer commit con código de API. Verificar: `git check-ignore .env` lo confirma y `.env.example` no tiene valores.
+- [x] 1.1 **Tarea de Seguridad 1:** configurar `.gitignore` y `.env.example` antes del primer commit con código de API. Verificar: `git check-ignore .env` lo confirma y `.env.example` no tiene valores.
 - [ ] 1.2 Crear el proyecto React + Vite con Vitest. Verificar: `npm run build` y `npm test` terminan sin errores.
 - [ ] 1.3 **Tarea de Seguridad 2:** implementar el núcleo del proxy en `server/` leyendo `RAWG_API_KEY` del entorno, con validación de parámetros y manejo de 401, 429, 404, 5xx y tiempo agotado. Verificar: pruebas de cada caso con RAWG simulado.
 - [ ] 1.4 Recortar las respuestas y convertir `next`/`previous` en `hasNext`. Verificar: prueba que falla si la clave aparece en cualquier respuesta, incluidas las de error.
