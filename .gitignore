@@ -1,0 +1,21 @@
+# Secretos: solo la plantilla .env.example se versiona
+.env
+.env.*
+!.env.example
+
+# Dependencias y compilados
+node_modules/
+dist/
+coverage/
+
+# Plataforma y herramientas locales
+.vercel/
+.netlify/
+.claude/settings.local.json
+.claude/launch.json
+.claude/worktrees/
+
+# Sistema
+*.log
+.DS_Store
+Thumbs.db
