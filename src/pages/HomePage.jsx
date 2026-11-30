@@ -3,11 +3,12 @@ import ErrorMessage from '../components/ErrorMessage.jsx';
 import Pagination from '../components/Pagination.jsx';
 import GameGrid, { GameGridSkeleton } from '../features/game-cards/GameGrid.jsx';
 import { useDensity } from '../features/game-cards/useDensity.js';
+import Filters from '../features/search-filters/Filters.jsx';
 import SearchBar from '../features/search-filters/SearchBar.jsx';
 import { useCatalogParams } from '../features/search-filters/useCatalogParams.js';
 
 export default function HomePage() {
-  const { search, page, apiPath, update } = useCatalogParams();
+  const { search, genre, platform, page, isFiltered, apiPath, update, reset } = useCatalogParams();
   const { data, error, loading, retry } = useApi(apiPath);
   const [compact, toggleDensity] = useDensity();
 
@@ -23,13 +24,19 @@ export default function HomePage() {
   return (
     <>
       <div className="page-header">
-        <h1>{search ? 'Resultados de búsqueda' : 'Juegos populares'}</h1>
+        <h1>{isFiltered ? 'Resultados' : 'Juegos populares'}</h1>
         <button type="button" className="button button-toggle" aria-pressed={compact} onClick={toggleDensity}>
           Vista compacta
         </button>
       </div>
       <div className="toolbar">
         <SearchBar value={search} onSearch={changeSearch} />
+        <Filters genre={genre} platform={platform} onChange={update} />
+        {isFiltered && (
+          <button type="button" className="button" onClick={reset}>
+            Restablecer
+          </button>
+        )}
       </div>
       {loading && <GameGridSkeleton compact={compact} />}
       {error && (

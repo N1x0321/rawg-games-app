@@ -18,7 +18,11 @@ function renderApp() {
 
 describe('App', () => {
   beforeEach(() => {
-    stubApi({ '/api/games': { results: [game], page: 1, hasNext: false } });
+    stubApi({
+      '/api/games': { results: [game], page: 1, hasNext: false },
+      '/api/genres': { results: [] },
+      '/api/platforms': { results: [] },
+    });
   });
 
   it('muestra un estado de carga y después los juegos populares', async () => {
