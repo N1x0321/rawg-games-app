@@ -13,6 +13,8 @@ const FORBIDDEN_IN_SOURCE = [
   [/RAWG_API_KEY|VITE_\w*KEY/, 'referencia la clave desde el navegador'],
   [/api\.rawg\.io/, 'llama a RAWG sin pasar por el proxy'],
 ];
+// Marca el inicio de cada commit en la salida de `git log`.
+const COMMIT_MARK = '\u0001';
 
 function git(root, ...args) {
   return execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -43,6 +45,17 @@ function leaks(text, keys) {
   return keys.some((key) => text.includes(key)) || KEY_PATTERNS.some((pattern) => pattern.test(text));
 }
 
+/** Commits de cualquier rama con la clave en el mensaje o en los cambios, incluidas las fusiones. */
+function leakedCommits(root, keys) {
+  // %B añade el mensaje y -m los cambios hechos al resolver una fusión.
+  const log = git(root, 'log', '--all', '-m', '--text', '--no-textconv', '-p', '--format=%x01%h%n%B');
+  const hashes = log
+    .split(COMMIT_MARK)
+    .filter((entry) => entry && leaks(entry, keys))
+    .map((entry) => entry.match(/^[0-9a-f]+/)?.[0] ?? 'desconocido');
+  return new Set(hashes);
+}
+
 export function runChecks(root, env = process.env) {
   const keys = findKeys(root, env);
   const findings = [];
@@ -61,10 +74,7 @@ export function runChecks(root, env = process.env) {
     }
   }
 
-  const history = git(root, 'log', '--all', '--text', '--no-textconv', '-p', '--format=%x01%h');
-  for (const commit of history.split('\x01').filter(Boolean)) {
-    if (leaks(commit, keys)) report('historial', commit.split('\n', 1)[0], 'commit con una clave');
-  }
+  for (const hash of leakedCommits(root, keys)) report('historial', hash, 'commit con una clave');
 
   const built = walk(join(root, 'dist'));
   for (const path of built) {

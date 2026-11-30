@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Define cómo la aplicación obtiene datos de RAWG sin exponer la clave privada, validando entradas y comunicando los errores de forma segura.
+Define cómo la aplicación obtiene datos de RAWG sin exponer la clave privada, validando entradas y comunicando los errores de forma segura. Los requisitos que empiezan por «Seguridad» forman el bloque obligatorio de seguridad.
 
 ## ADDED Requirements
 
-### Requirement: La clave de RAWG no está en el repositorio
+### Requirement: Seguridad - Gestión de secretos
 La clave de RAWG MUST leerse de la variable de entorno `RAWG_API_KEY` y MUST NOT aparecer en el código fuente ni en el historial de Git. El repositorio MUST ignorar `.env` y sus variantes, e incluir `.env.example` con la variable vacía.
 
 #### Scenario: Archivo de entorno local ignorado
@@ -19,7 +19,18 @@ La clave de RAWG MUST leerse de la variable de entorno `RAWG_API_KEY` y MUST NOT
 - **THEN** la clave no se encuentra en archivos versionados, en el historial de Git ni en el compilado
 - **AND** la auditoría falla si la encuentra, sin imprimir su valor
 
-### Requirement: La clave nunca llega al navegador
+### Requirement: Seguridad - Prevención de XSS
+Los nombres, descripciones y demás textos de la API externa MUST pintarse como texto o con el renderizado seguro de componentes. La aplicación MUST NOT usar `innerHTML` ni equivalentes sin sanitizar.
+
+#### Scenario: Texto externo con marcado
+- **WHEN** RAWG entrega un nombre o una descripción con etiquetas HTML o scripts
+- **THEN** se muestran como texto y no se ejecutan
+
+#### Scenario: Revisión del código
+- **WHEN** se ejecuta la auditoría de seguridad
+- **THEN** falla si el código del navegador inserta HTML sin escapar
+
+### Requirement: Seguridad - Arquitectura con proxy
 El navegador MUST comunicarse solo con el proxy `/api` de la aplicación para obtener datos. Ninguna URL, cabecera, cuerpo de respuesta ni archivo JavaScript entregado al navegador MUST contener la clave.
 
 #### Scenario: Inspección en las DevTools

@@ -52,6 +52,25 @@ describe('auditoría de seguridad', () => {
     expect(checks()).not.toContain('archivos');
   });
 
+  it('detecta la clave en el mensaje de un commit', () => {
+    git('commit', '-q', '--allow-empty', '-m', 'ajuste', '-m', `uso ${KEY}`);
+    expect(checks()).toEqual(['historial']);
+  });
+
+  it('detecta la clave introducida solo al resolver una fusión', () => {
+    git('switch', '-q', '-c', 'rama');
+    write('rama.txt', 'rama');
+    commit();
+    git('switch', '-q', '-');
+    git('merge', '-q', '--no-ff', '--no-commit', 'rama');
+    write('fusion.txt', KEY);
+    commit();
+    rmSync(join(root, 'fusion.txt'));
+    commit();
+
+    expect(checks()).toEqual(['historial', 'historial']);
+  });
+
   it('detecta un .env que Git no ignora', () => {
     write('.env.production', 'OTRA=1\n');
     expect(checks()).toEqual(['entorno']);
