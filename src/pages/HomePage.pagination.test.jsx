@@ -26,7 +26,7 @@ const pageOf = (page, hasNext) => ({
   hasNext,
 });
 const twoPages = (url) => {
-  const page = Number(url.searchParams.get('page'));
+  const page = Number(url.searchParams.get('page') ?? 1);
   return pageOf(page, page < 2);
 };
 const button = (name) => screen.getByRole('button', { name });
@@ -60,7 +60,7 @@ describe('paginación', () => {
   it('ofrece volver a la primera página si la actual no existe', async () => {
     stubApi({
       '/api/games': (url) =>
-        url.searchParams.get('page') === '1' ? pageOf(1, false) : apiError('NOT_FOUND', 404),
+        url.searchParams.has('page') ? apiError('NOT_FOUND', 404) : pageOf(1, false),
     });
     const user = renderAt('/?page=9');
 
