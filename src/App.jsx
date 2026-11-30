@@ -1,12 +1,13 @@
 import { Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout.jsx';
 import HomePage from './pages/HomePage.jsx';
 
 export default function App() {
   return (
-    <main className="page">
-      <Routes>
+    <Routes>
+      <Route element={<Layout />}>
         <Route path="*" element={<HomePage />} />
-      </Routes>
-    </main>
+      </Route>
+    </Routes>
   );
 }

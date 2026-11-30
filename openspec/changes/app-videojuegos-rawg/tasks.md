@@ -15,7 +15,7 @@ Cada tarea se ejecuta y se prueba por separado. Se marca `[x]` solo cuando su ve
 
 - [x] 2.1 Crear el saneado de URLs de imagen y enlaces. Verificar: pruebas que rechazan `javascript:`, `data:`, HTTP y otros dominios.
 - [x] 2.2 Crear la tarjeta (portada, Metacritic, plataformas, datos ausentes) y la rejilla de populares. Verificar: pruebas de datos completos, incompletos y nombre con marcado malicioso.
-- [ ] 2.3 Añadir diseño adaptable, foco visible, estados de carga y atribución a RAWG. Verificar en el navegador a 375 px y 1280 px, recorriendo con teclado.
+- [x] 2.3 Añadir diseño adaptable, foco visible, estados de carga y atribución a RAWG. Verificar en el navegador a 375 px y 1280 px, recorriendo con teclado.
 
 ## 3. Búsqueda y filtros (rama `feature/search-filters`)
 
