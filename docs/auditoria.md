@@ -26,3 +26,14 @@
 1. Pega la clave en `.env`.
 2. Ejecuta `npm run build`, `npm run security:check` y `npm audit`.
 3. Anota los resultados aquí y marca la tarea 5.3 en `tasks.md`.
+
+## Ejecución antes de publicar en GitHub (30 de noviembre de 2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| `npm run security:check` (incluye mensajes y fusiones del historial) | Sin fugas según patrones; sin clave configurada. |
+| `npm audit` | 0 vulnerabilidades. |
+| `.env` en el repositorio publicado | No está; solo `.env.example`. |
+| Correo de los commits | Dirección privada de GitHub. |
+
+La clave real nunca ha estado en este repositorio. La tarea 5.3 sigue sin marcar hasta repetir la búsqueda con ella.
