@@ -12,7 +12,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "security:check": "node scripts/security-check.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

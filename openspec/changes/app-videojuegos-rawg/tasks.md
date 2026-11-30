@@ -30,7 +30,7 @@ Cada tarea se ejecuta y se prueba por separado. Se marca `[x]` solo cuando su ve
 
 ## 5. Auditoría y publicación
 
-- [ ] 5.1 Crear la comprobación `security:check` (clave en archivos versionados, historial y `dist/`; APIs de HTML inseguras en `src/`) sin imprimir la clave. Verificar: falla con una fuga simulada y pasa sin ella.
+- [x] 5.1 Crear la comprobación `security:check` (clave en archivos versionados, historial y `dist/`; APIs de HTML inseguras en `src/`) sin imprimir la clave. Verificar: falla con una fuga simulada y pasa sin ella.
 - [ ] 5.2 Añadir cabeceras de seguridad y reescritura de rutas en `vercel.json`. Verificar en el despliegue: las cabeceras aparecen y recargar una ficha funciona.
 - [ ] 5.3 **Tarea de Seguridad 3:** auditoría personal antes de subir a GitHub: `npm run security:check` y `npm audit`, anotando resultados. Verificar: sin fugas y sin vulnerabilidades altas o críticas sin resolver o justificar.
 - [ ] 5.4 Escribir `README.md` y el informe de decisión (comparativa verificada y las tres preguntas). Verificar: los pasos de instalación funcionan tal como están escritos.
