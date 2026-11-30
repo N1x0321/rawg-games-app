@@ -41,3 +41,10 @@ Todas las páginas que muestran datos MUST incluir un enlace visible a RAWG como
 #### Scenario: Pie de página
 - **WHEN** se muestra cualquier página de la aplicación
 - **THEN** aparece el enlace a RAWG
+
+### Requirement: Vista compacta
+La aplicación MUST ofrecer una vista compacta opcional del listado, que muestre más tarjetas sin ocultar información, y recordarla en el navegador.
+
+#### Scenario: Preferencia recordada
+- **WHEN** la persona usuaria activa la vista compacta y recarga la página
+- **THEN** el listado sigue en vista compacta
