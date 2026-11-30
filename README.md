@@ -3,7 +3,9 @@
 Aplicación web en React para descubrir videojuegos populares, buscarlos, filtrarlos y ver su ficha.
 La clave de la API de RAWG **nunca llega al navegador**: la añade una función serverless.
 
-**URL pública:** pendiente del despliegue.
+**Repositorio:** <https://github.com/N1x0321/rawg-games-app>
+
+**URL pública:** pendiente del despliegue. Los pasos que faltan están en [docs/entrega.md](docs/entrega.md).
 
 ## Funciones
 
