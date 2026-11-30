@@ -15,6 +15,14 @@ Proyecto nuevo e individual (ver `proposal.md`). La API de RAWG exige la clave c
 - Autenticación, base de datos o servidor permanente.
 - Limitación de peticiones por IP (requiere almacenamiento externo).
 
+## Requisitos de Seguridad
+
+| Requisito | Cómo se cumple | Cómo se comprueba | Detalle |
+| --- | --- | --- | --- |
+| **Gestión de secretos:** la clave no se escribe en el código ni se sube a GitHub | Se lee de `RAWG_API_KEY`; `.env` está en `.gitignore`; `.env.example` va vacío | `git check-ignore .env` y `npm run security:check` | Decisión 5 |
+| **Prevención de XSS:** prohibido `innerHTML` sin sanitizar | Renderizado de React, descripción en texto plano y URLs validadas | Pruebas con marcado malicioso, ESLint y `security:check` | Decisión 7 |
+| **Arquitectura:** en un frontend puro la clave viaja en la petición y se ve con F12, aunque se use `.env` | **No se asume ese límite:** un proxy serverless añade la clave en el servidor | Pruebas de fuga y revisión de F12 → *Network* en producción | Decisiones 1 y 6 |
+
 ## Decisions
 
 ### 1. Seguridad de arquitectura: proxy serverless, no frontend puro
