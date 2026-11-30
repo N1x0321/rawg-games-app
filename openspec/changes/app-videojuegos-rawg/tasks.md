@@ -25,8 +25,8 @@ Cada tarea se ejecuta y se prueba por separado. Se marca `[x]` solo cuando su ve
 
 ## 4. Ficha de detalle (rama `feature/game-detail`)
 
-- [ ] 4.1 Implementar la ruta de detalle con descripción en texto plano y enlaces validados. Verificar: pruebas con HTML en la descripción y enlace `javascript:`.
-- [ ] 4.2 Gestionar juego inexistente, recarga directa y vuelta conservando filtros. Verificar en el navegador los tres casos.
+- [x] 4.1 Implementar la ruta de detalle con descripción en texto plano y enlaces validados. Verificar: pruebas con HTML en la descripción y enlace `javascript:`.
+- [x] 4.2 Gestionar juego inexistente, recarga directa y vuelta conservando filtros. Verificar en el navegador los tres casos.
 
 ## 5. Auditoría y publicación
 
