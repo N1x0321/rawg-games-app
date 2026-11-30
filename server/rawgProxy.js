@@ -1,3 +1,4 @@
+import { toResponseBody } from './transform.js';
 import { buildUpstreamRequest, ID_PATTERN, InvalidRequestError, UnknownRouteError } from './validate.js';
 
 export const RAWG_BASE_URL = 'https://api.rawg.io/api';
@@ -82,10 +83,6 @@ async function callRawg({ path, query }, { apiKey, fetchImpl, signal }) {
   } catch (error) {
     throw failureFromException(error);
   }
-}
-
-function toResponseBody() {
-  return {};
 }
 
 /**
