@@ -19,9 +19,9 @@ Cada tarea se ejecuta y se prueba por separado. Se marca `[x]` solo cuando su ve
 
 ## 3. Búsqueda y filtros (rama `feature/search-filters`)
 
-- [ ] 3.1 Implementar el buscador con pausa y cancelación de consultas anteriores. Verificar: prueba de una sola consulta y de respuestas fuera de orden.
-- [ ] 3.2 Añadir filtros de género y plataforma combinables, con reinicio a la página 1. Verificar: pruebas de la consulta generada y del fallo de carga de filtros.
-- [ ] 3.3 Reflejar búsqueda, filtros y página en la URL, con estado "sin resultados". Verificar: recargar una URL filtrada reproduce el estado.
+- [x] 3.1 Implementar el buscador con pausa y cancelación de consultas anteriores. Verificar: prueba de una sola consulta y de respuestas fuera de orden.
+- [x] 3.2 Añadir filtros de género y plataforma combinables, con reinicio a la página 1. Verificar: pruebas de la consulta generada y del fallo de carga de filtros.
+- [x] 3.3 Reflejar búsqueda, filtros y página en la URL, con estado "sin resultados". Verificar: recargar una URL filtrada reproduce el estado.
 
 ## 4. Ficha de detalle (rama `feature/game-detail`)
 
