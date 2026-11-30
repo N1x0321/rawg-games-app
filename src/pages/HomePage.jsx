@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { useApi } from '../api/useApi.js';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Pagination from '../components/Pagination.jsx';
@@ -11,6 +12,7 @@ export default function HomePage() {
   const { search, genre, platform, page, isFiltered, apiPath, update, reset } = useCatalogParams();
   const { data, error, loading, retry } = useApi(apiPath);
   const [compact, toggleDensity] = useDensity();
+  const { search: query } = useLocation();
 
   function changeSearch(term) {
     if (term !== search) update({ search: term }, { replace: true });
@@ -60,7 +62,7 @@ export default function HomePage() {
       )}
       {data && data.results.length > 0 && (
         <>
-          <GameGrid games={data.results} compact={compact} />
+          <GameGrid games={data.results} compact={compact} linkState={{ from: query }} />
           <Pagination page={page} hasNext={data.hasNext} onChange={goToPage} />
         </>
       )}
