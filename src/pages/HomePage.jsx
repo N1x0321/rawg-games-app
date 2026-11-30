@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useApi } from '../api/useApi.js';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Pagination from '../components/Pagination.jsx';
+import GameGrid, { GameGridSkeleton } from '../features/game-cards/GameGrid.jsx';
 import { parsePage } from '../lib/pageParam.js';
 
 export default function HomePage() {
@@ -17,7 +18,7 @@ export default function HomePage() {
   return (
     <>
       <h1>Juegos populares</h1>
-      {loading && <p role="status">Cargando juegos…</p>}
+      {loading && <GameGridSkeleton />}
       {error && (
         <ErrorMessage error={error} onRetry={retry}>
           {page > 1 && (
@@ -29,11 +30,7 @@ export default function HomePage() {
       )}
       {data && (
         <>
-          <ul>
-            {data.results.map((game) => (
-              <li key={game.slug}>{game.name}</li>
-            ))}
-          </ul>
+          <GameGrid games={data.results} />
           <Pagination page={page} hasNext={data.hasNext} onChange={goToPage} />
         </>
       )}
