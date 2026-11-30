@@ -30,7 +30,7 @@ export default function Filters({ genre, platform, onChange }) {
       <Select
         id="filtro-genero"
         label="Género"
-        allLabel="Todos los géneros"
+        allLabel="Todos"
         value={genre}
         options={genres.data?.results ?? []}
         optionValue="slug"
@@ -40,7 +40,7 @@ export default function Filters({ genre, platform, onChange }) {
       <Select
         id="filtro-plataforma"
         label="Plataforma"
-        allLabel="Todas las plataformas"
+        allLabel="Todas"
         value={platform}
         options={platforms.data?.results ?? []}
         optionValue="id"

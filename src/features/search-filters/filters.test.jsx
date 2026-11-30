@@ -67,6 +67,36 @@ describe('filtros', () => {
     expect(screen.queryByRole('button', { name: 'Restablecer' })).toBeNull();
   });
 
+  it('recupera el estado completo al abrir o recargar una dirección filtrada', async () => {
+    const fetchMock = stubApi({
+      ...routes,
+      '/api/games': { ...routes['/api/games'], page: 2 },
+    });
+    renderAt('/?q=zelda&genre=action&platform=7&page=2');
+    await loaded();
+
+    expect(screen.getByRole('searchbox').value).toBe('zelda');
+    expect(select('Género').value).toBe('action');
+    expect(select('Plataforma').value).toBe('7');
+    expect(await screen.findByText('Página 2')).toBeTruthy();
+    expect(lastGamesQuery(fetchMock)).toEqual({ search: 'zelda', genre: 'action', platform: '7', page: '2' });
+  });
+
+  it('informa si no hay resultados y permite limpiar', async () => {
+    stubApi({
+      ...routes,
+      '/api/games': (url) =>
+        url.searchParams.has('search') ? { results: [], page: 1, hasNext: false } : routes['/api/games'],
+    });
+    const user = renderAt('/?q=nada');
+
+    expect(await screen.findByText(/No hay juegos que coincidan/)).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Limpiar búsqueda y filtros' }));
+
+    expect(await screen.findByText('Juego X')).toBeTruthy();
+    expect(screen.getByTestId('location').textContent).toBe('');
+  });
+
   it('ignora filtros no válidos escritos en la dirección', async () => {
     const fetchMock = stubApi(routes);
     renderAt('/?genre=../x&platform=pc');

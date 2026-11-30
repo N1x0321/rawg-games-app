@@ -48,7 +48,17 @@ export default function HomePage() {
           )}
         </ErrorMessage>
       )}
-      {data && (
+      {data && data.results.length === 0 && (
+        <div className="status" role="status">
+          <p>No hay juegos que coincidan. Prueba con otro nombre o menos filtros.</p>
+          {(isFiltered || page > 1) && (
+            <button type="button" className="button button-primary" onClick={reset}>
+              Limpiar búsqueda y filtros
+            </button>
+          )}
+        </div>
+      )}
+      {data && data.results.length > 0 && (
         <>
           <GameGrid games={data.results} compact={compact} />
           <Pagination page={page} hasNext={data.hasNext} onChange={goToPage} />
