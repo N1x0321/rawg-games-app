@@ -1,13 +1,13 @@
 # Entrega
 
-Estado a 30 de noviembre de 2026.
+Estado a 1 de diciembre de 2026.
 
 ## Entregables
 
 | # | Entregable | Estado | Dónde |
 | --- | --- | --- | --- |
 | 1 | Repositorio con ramas `feature/*` y fusiones a `main` | Publicado | <https://github.com/N1x0321/rawg-games-app> |
-| 1 | Tablero GitHub Project | **Pendiente** | — |
+| 1 | Tablero GitHub Project | Creado (privado) | <https://github.com/users/N1x0321/projects/1> |
 | 2 | Carpeta `openspec/` con la seguridad en spec, diseño y tareas | Publicada; tarea de seguridad 3 sin marcar | <https://github.com/N1x0321/rawg-games-app/tree/main/openspec> |
 | 3 | URL pública de la aplicación | **Pendiente** | — |
 | 4 | Informe de decisión | Borrador; falta verificar producción | [informe-decision.md](informe-decision.md) |
@@ -25,21 +25,21 @@ Historial de ramas y fusiones: <https://github.com/N1x0321/rawg-games-app/networ
 5. Ejecuta `npm run build`, `npm run security:check` y `npm audit`; anota el resultado en
    [auditoria.md](auditoria.md) y marca las tareas.
 
-### B. Tablero Kanban (tarea 5.5)
+### B. Tablero Kanban (tarea 5.5, hecha)
 
-1. Concede el permiso: `gh auth refresh -s project`.
-2. En la pestaña *Projects* del repositorio, crea un proyecto de tipo *Board*.
-3. Deja las columnas `To Do`, `In Progress`, `Review / Testing` y `Done`.
-4. Añade una tarjeta por módulo y colócala según su estado real:
+El tablero «RAWG Games App - Kanban» está enlazado al repositorio, con estas tarjetas:
 
-| Tarjeta | Columna actual |
+| Tarjeta | Columna |
 | --- | --- |
 | API segura (`feature/api-security`) | Review / Testing |
 | Tarjetas (`feature/game-cards`) | Done |
 | Búsqueda y filtros (`feature/search-filters`) | Done |
 | Ficha de detalle (`feature/game-detail`) | Done |
-| Auditoría de seguridad | Review / Testing |
+| Auditoría de seguridad (`feature/security-audit`) | Review / Testing |
 | Despliegue en Vercel | To Do |
+
+Es privado: para que otra persona lo vea, invítala o cambia su visibilidad en *Settings* del proyecto.
+Mueve cada tarjeta cuando completes su verificación.
 
 ### C. Despliegue (tareas 5.2 y 5.6)
 
