@@ -19,6 +19,8 @@
 Vercel sirve ambas cosas desde el mismo repositorio y dominio (sin configurar CORS), guarda la variable de
 entorno en su panel y publica en cada fusión a `main`.
 
+**Estado:** la elección está hecha en el diseño, pero la aplicación **no se ha desplegado**.
+
 | Descartada | Motivo |
 | --- | --- |
 | GitHub Pages | No ejecuta código de servidor: la clave tendría que ir en el navegador. |
@@ -48,8 +50,8 @@ Límite asumido: el plan Hobby de Vercel no permite uso comercial.
 
 - [x] En local, con RAWG simulado: la clave no aparece en las respuestas ni en el compilado.
 - [ ] En local, con la clave real (tarea 1.5).
-- [ ] En producción, con F12 → *Network* (tarea 5.6). Revisar URL, cabeceras y respuestas de `/api/...`,
-  y buscar los primeros caracteres de la clave en la pestaña *Sources*.
+- [ ] En producción, con F12 → *Network* (tarea 5.6). **No verificado:** no hay despliegue. Lo descrito para
+  producción es el comportamiento previsto por el diseño.
 
 ## 3. ¿Qué fallo de seguridad evité al incluir la seguridad en OpenSpec antes de programar?
 
