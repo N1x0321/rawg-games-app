@@ -82,3 +82,11 @@ Los listados MUST entregarse en páginas de 20 juegos con navegación a la pági
 #### Scenario: Última página
 - **WHEN** no existen más resultados
 - **THEN** el control "Siguiente" está deshabilitado
+
+### Requirement: Seguridad - Demostración estática sin clave
+Una publicación sin servidor MUST usar datos inventados, avisarlo de forma visible y MUST NOT incluir la clave ni llamar a RAWG.
+
+#### Scenario: Visita a la demostración
+- **WHEN** se abre la demostración publicada
+- **THEN** un aviso indica que los juegos son inventados
+- **AND** no se realiza ninguna petición a RAWG ni a un proxy

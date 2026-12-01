@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
-    "security:check": "node scripts/security-check.mjs"
+    "security:check": "node scripts/security-check.mjs",
+    "build:pages": "vite build --mode pages && node scripts/pages-fallback.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -83,6 +83,14 @@ El núcleo recibe `{ método, ruta, parámetros }` y el entorno, y devuelve `{ e
 - URLs externas validadas: enlaces solo `http`/`https` con `rel="noopener noreferrer"`; imágenes solo `https://media.rawg.io`.
 - Cabeceras en `vercel.json`: CSP (`default-src 'self'`, `img-src 'self' https://media.rawg.io`, `script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff` y `Referrer-Policy`.
 
+### 8. Demostración estática en GitHub Pages
+
+GitHub Pages no ejecuta el proxy. Publicar la clave en el navegador contradice las decisiones 1 y 5, así que la
+compilación `pages` sustituye el proxy por datos inventados (`src/demo/`), avisa en pantalla y no contiene la
+clave. La compilación normal no incluye esos datos. La política de contenido va en una etiqueta `meta` porque Pages
+no admite cabeceras propias. Se publica con GitHub Actions en cada cambio de `main`. No sustituye al despliegue con
+datos reales (tarea 5.6). Alternativa descartada: llamar a RAWG desde el navegador.
+
 ## Risks / Trade-offs
 
 - [El proxy es público: terceros pueden gastar la cuota] → validación estricta, tope de página y caché. No hay límite por IP; si ocurre abuso, activar las reglas de cortafuegos de la plataforma o rotar la clave.
