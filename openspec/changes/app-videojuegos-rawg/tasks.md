@@ -36,4 +36,4 @@ Cada tarea se ejecuta y se prueba por separado. Se marca `[x]` solo cuando su ve
 - [x] 5.4 Escribir `README.md` y el informe de decisión (comparativa verificada y las tres preguntas). Verificar: los pasos de instalación funcionan tal como están escritos.
 - [x] 5.5 Crear el repositorio en GitHub, subir `main` y ramas, y crear el tablero Project con `To Do`, `In Progress`, `Review / Testing` y `Done`. Verificar: visible en GitHub y sin `.env`.
 - [ ] 5.6 Desplegar en Vercel con `RAWG_API_KEY` y despliegue continuo. Verificar: la URL pública carga juegos y en Network no aparece la clave.
-- [ ] 5.7 Publicar en GitHub Pages la demostración sin clave. Verificar: la URL carga los juegos de ejemplo, recargar una ficha funciona y no hay peticiones a RAWG.
+- [x] 5.7 Publicar en GitHub Pages la demostración sin clave. Verificar: la URL carga los juegos de ejemplo, recargar una ficha funciona y no hay peticiones a RAWG.

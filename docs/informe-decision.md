@@ -19,7 +19,8 @@
 Vercel sirve ambas cosas desde el mismo repositorio y dominio (sin configurar CORS), guarda la variable de
 entorno en su panel y publica en cada fusión a `main`.
 
-**Estado:** la elección está hecha en el diseño, pero la aplicación **no se ha desplegado**.
+**Estado:** Vercel es la elección para datos reales, pero ese despliegue está **pendiente**. En GitHub Pages hay
+publicada una [demostración con juegos inventados](https://n1x0321.github.io/rawg-games-app/), que confirma el límite: Pages no ejecuta el proxy.
 
 | Descartada | Motivo |
 | --- | --- |

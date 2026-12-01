@@ -5,8 +5,9 @@ La clave de la API de RAWG **nunca llega al navegador**: la añade una función 
 
 **Repositorio:** <https://github.com/N1x0321/rawg-games-app>
 
-**URL pública:** no hay; el proyecto no está desplegado. Para usarlo, sigue la [puesta en marcha](#puesta-en-marcha).
-El estado de la entrega está en [docs/entrega.md](docs/entrega.md).
+**Demostración pública:** <https://n1x0321.github.io/rawg-games-app/> usa **juegos inventados**. GitHub Pages no puede ejecutar el proxy que protege
+la clave, así que la versión con datos reales aún no está publicada. Para usarla en local, sigue la
+[puesta en marcha](#puesta-en-marcha). El estado de la entrega está en [docs/entrega.md](docs/entrega.md).
 
 ## Funciones
 
@@ -56,6 +57,7 @@ No hace falta una cuenta de Vercel en local: Vite atiende `/api` con el mismo c�
 | `npm run preview` | Sirve el compilado con `/api`. |
 | `npm test` | Pruebas (no llaman a RAWG). |
 | `npm run lint` | Revisión estática; prohíbe insertar HTML sin escapar. |
+| `npm run build:pages` | Compila la demostración sin clave para GitHub Pages. |
 | `npm run security:check` | Busca la clave en archivos, historial y compilado, sin imprimirla. |
 | `npm audit` | Vulnerabilidades de las dependencias. |
 
