@@ -9,7 +9,7 @@ Estado a 1 de diciembre de 2026.
 | 1 | Repositorio con ramas `feature/*` y fusiones a `main` | Publicado | <https://github.com/N1x0321/rawg-games-app> |
 | 1 | Tablero GitHub Project | Creado y público | <https://github.com/users/N1x0321/projects/1> |
 | 2 | Carpeta `openspec/` con la seguridad en spec, diseño y tareas | Publicada; tarea de seguridad 3 sin marcar | <https://github.com/N1x0321/rawg-games-app/tree/main/openspec> |
-| 3 | URL pública de la aplicación | **No se entrega:** por ahora el proyecto se publica solo en GitHub | — |
+| 3 | URL pública de la aplicación | **Parcial:** demostración con juegos inventados, sin datos de RAWG | <https://n1x0321.github.io/rawg-games-app/> |
 | 4 | Informe de decisión | Borrador; falta verificar producción | [informe-decision.md](informe-decision.md) |
 
 Historial de ramas y fusiones: <https://github.com/N1x0321/rawg-games-app/network>
@@ -41,10 +41,12 @@ El tablero «RAWG Games App - Kanban» está enlazado al repositorio, con estas 
 Es público: cualquiera puede verlo con el enlace.
 Mueve cada tarjeta cuando completes su verificación.
 
-### C. Despliegue (tareas 5.2 y 5.6, no realizado)
+### Demostración en GitHub Pages (tarea 5.7, hecha)
 
-Decisión del 1 de diciembre de 2026: no desplegar en Vercel. Las dos tareas siguen sin marcar y el enunciado
-sigue pidiendo una URL pública. Si se retoma, estos son los pasos:
+GitHub Actions publica <https://n1x0321.github.io/rawg-games-app/> en cada cambio de `main`. No usa clave ni llama a RAWG. Al recargar una ficha
+la página funciona, aunque GitHub la sirve con estado HTTP 404 (limitación de Pages con rutas de una sola página).
+
+### C. Despliegue con datos reales (tareas 5.2 y 5.6, pendiente)
 
 1. Entra en <https://vercel.com/new> con tu cuenta de GitHub.
 2. Importa `N1x0321/rawg-games-app`.
