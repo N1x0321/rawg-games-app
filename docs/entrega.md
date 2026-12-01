@@ -48,6 +48,10 @@ la página funciona, aunque GitHub la sirve con estado HTTP 404 (limitación de 
 
 ### C. Despliegue con datos reales (tareas 5.2 y 5.6, pendiente)
 
+Estado a 1 de diciembre de 2026: el proyecto `rawg-games-app` existe en Vercel (equipo Nsound, plan Hobby), conectado
+a la rama `main` y con `RAWG_API_KEY` guardada allí. El primer despliegue aún no se ha comprobado: Vercel pidió
+verificar el correo de la cuenta. Hasta verlo funcionar, las tareas 5.2 y 5.6 siguen sin marcar.
+
 1. Entra en <https://vercel.com/new> con tu cuenta de GitHub.
 2. Importa `N1x0321/rawg-games-app`.
 3. Antes de pulsar *Deploy*, añade la variable de entorno `RAWG_API_KEY`.
