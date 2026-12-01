@@ -7,7 +7,7 @@ Estado a 1 de diciembre de 2026.
 | # | Entregable | Estado | Dónde |
 | --- | --- | --- | --- |
 | 1 | Repositorio con ramas `feature/*` y fusiones a `main` | Publicado | <https://github.com/N1x0321/rawg-games-app> |
-| 1 | Tablero GitHub Project | Creado (privado) | <https://github.com/users/N1x0321/projects/1> |
+| 1 | Tablero GitHub Project | Creado y público | <https://github.com/users/N1x0321/projects/1> |
 | 2 | Carpeta `openspec/` con la seguridad en spec, diseño y tareas | Publicada; tarea de seguridad 3 sin marcar | <https://github.com/N1x0321/rawg-games-app/tree/main/openspec> |
 | 3 | URL pública de la aplicación | **Pendiente** | — |
 | 4 | Informe de decisión | Borrador; falta verificar producción | [informe-decision.md](informe-decision.md) |
@@ -38,7 +38,7 @@ El tablero «RAWG Games App - Kanban» está enlazado al repositorio, con estas 
 | Auditoría de seguridad (`feature/security-audit`) | Review / Testing |
 | Despliegue en Vercel | To Do |
 
-Es privado: para que otra persona lo vea, invítala o cambia su visibilidad en *Settings* del proyecto.
+Es público: cualquiera puede verlo con el enlace.
 Mueve cada tarjeta cuando completes su verificación.
 
 ### C. Despliegue (tareas 5.2 y 5.6)
