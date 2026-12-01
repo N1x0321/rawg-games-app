@@ -5,7 +5,8 @@ La clave de la API de RAWG **nunca llega al navegador**: la añade una función 
 
 **Repositorio:** <https://github.com/N1x0321/rawg-games-app>
 
-**URL pública:** pendiente del despliegue. Los pasos que faltan están en [docs/entrega.md](docs/entrega.md).
+**URL pública:** no hay; el proyecto no está desplegado. Para usarlo, sigue la [puesta en marcha](#puesta-en-marcha).
+El estado de la entrega está en [docs/entrega.md](docs/entrega.md).
 
 ## Funciones
 
