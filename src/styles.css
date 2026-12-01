@@ -445,3 +445,11 @@ a.button {
 a.button-primary {
   color: var(--accent-text);
 }
+
+.demo-notice {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}

@@ -20,6 +20,14 @@ export class ApiError extends Error {
 
 /** El navegador solo habla con el proxy propio, en el mismo origen. */
 export async function getJson(path, { signal } = {}) {
+  // Solo en la compilación de demostración (GitHub Pages): datos inventados, sin servidor.
+  if (__DEMO__) {
+    const { demoJson } = await import('../demo/demoApi.js');
+    const demo = demoJson(path);
+    if (demo === null) throw new ApiError('NOT_FOUND');
+    return demo;
+  }
+
   let response;
   try {
     response = await fetch(path, { signal, headers: { Accept: 'application/json' } });

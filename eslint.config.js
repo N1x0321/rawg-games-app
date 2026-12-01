@@ -17,7 +17,7 @@ export default [
   },
   {
     files: ['src/**/*.{js,jsx}'],
-    languageOptions: { globals: globals.browser },
+    languageOptions: { globals: { ...globals.browser, __DEMO__: 'readonly' } },
     plugins: { 'react-hooks': reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,
